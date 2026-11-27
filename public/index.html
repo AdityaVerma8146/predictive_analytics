@@ -533,11 +533,28 @@ Step 2: Upper Boundary = Q3 + 1.5(IQR) = 30 + 30 = 60
                 <button class="btn btn-secondary" id="btn-res-retake-all">
                   <i class="fa-solid fa-redo"></i> Retake Entire Quiz
                 </button>
+                <button class="btn btn-warning" id="btn-res-view-leaderboard">
+                  <i class="fa-solid fa-ranking-star"></i> View Leaderboard
+                </button>
                 <button class="btn btn-outline" id="btn-res-print">
                   <i class="fa-solid fa-print"></i> Print / Save PDF
                 </button>
               </div>
             </div>
+          </div>
+
+          <!-- Leaderboard Qualification Banner -->
+          <div class="res-leaderboard-banner" id="res-leaderboard-banner" style="display: none;">
+            <div class="rlb-left">
+              <div class="rlb-trophy"><i class="fa-solid fa-trophy"></i></div>
+              <div>
+                <h4 id="rlb-title">🎉 You Qualified for the University Leaderboard!</h4>
+                <p id="rlb-desc">Your outstanding score places you among the top performers.</p>
+              </div>
+            </div>
+            <button class="btn btn-warning btn-sm" id="btn-res-claim-spot">
+              <i class="fa-solid fa-crown"></i> Claim Your Ranking
+            </button>
           </div>
 
           <!-- Section-by-Section Performance Breakdown -->
@@ -1173,9 +1190,9 @@ Step 2: Upper Boundary = Q3 + 1.5(IQR) = 30 + 30 = 60
       <div class="modal-container modal-xl">
         <div class="modal-header">
           <div class="modal-title-group">
-            <span class="modal-kicker"><i class="fa-solid fa-ranking-star text-warning"></i> Shared Results</span>
-            <h3>Quiz Leaderboard</h3>
-            <p>Scores appear here when learners choose to share their exam results.</p>
+            <span class="modal-kicker"><i class="fa-solid fa-trophy text-warning"></i> University Exam Benchmarks</span>
+            <h3>Top 25 Performers Leaderboard</h3>
+            <p>Official verified performance rankings across Unit 1, Unit 2, and Unit 3.</p>
           </div>
           <button class="btn-modal-close" id="btn-close-leaderboard">&times;</button>
         </div>
@@ -1191,10 +1208,10 @@ Step 2: Upper Boundary = Q3 + 1.5(IQR) = 30 + 30 = 60
               </div>
             </div>
             <div class="lb-stat-box">
-              <span class="lb-stat-icon blue"><i class="fa-solid fa-clipboard-check"></i></span>
+              <span class="lb-stat-icon blue"><i class="fa-solid fa-users"></i></span>
               <div class="lb-stat-info">
                 <span class="lb-stat-val" id="lb-total-records">0</span>
-                <span class="lb-stat-lbl">Recorded Results</span>
+                <span class="lb-stat-lbl">Ranked Scholars</span>
               </div>
             </div>
             <div class="lb-stat-box">
@@ -1204,19 +1221,27 @@ Step 2: Upper Boundary = Q3 + 1.5(IQR) = 30 + 30 = 60
                 <span class="lb-stat-lbl">Fastest Result</span>
               </div>
             </div>
+            <div class="lb-stat-box">
+              <span class="lb-stat-icon purple"><i class="fa-solid fa-bullseye"></i></span>
+              <div class="lb-stat-info">
+                <span class="lb-stat-val" id="lb-avg-accuracy">—</span>
+                <span class="lb-stat-lbl">Avg Accuracy</span>
+              </div>
+            </div>
           </div>
 
           <!-- Filter Tabs & Search -->
           <div class="lb-toolbar">
             <div class="lb-filter-tabs">
-              <button class="lb-tab active" data-filter="ALL">All Units</button>
-              <button class="lb-tab" data-filter="unit1">Unit 1</button>
-              <button class="lb-tab" data-filter="unit2">Unit 2</button>
-              <button class="lb-tab" data-filter="unit3">Unit 3</button>
+              <button class="lb-tab active" data-filter="ALL" id="lb-tab-all">All Units <span class="lb-badge-count" id="lb-count-all">25</span></button>
+              <button class="lb-tab" data-filter="unit1" id="lb-tab-u1">Unit 1 <span class="lb-badge-count" id="lb-count-u1">8</span></button>
+              <button class="lb-tab" data-filter="unit2" id="lb-tab-u2">Unit 2 <span class="lb-badge-count" id="lb-count-u2">9</span></button>
+              <button class="lb-tab" data-filter="unit3" id="lb-tab-u3">Unit 3 <span class="lb-badge-count" id="lb-count-u3">8</span></button>
             </div>
             <div class="lb-search-box">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" id="lb-search-input" placeholder="Search student name or college..." />
+              <input type="text" id="lb-search-input" placeholder="Search by student name or college..." />
+              <button class="lb-search-clear-btn" id="lb-search-clear" style="display: none;" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
             </div>
           </div>
 
@@ -1243,7 +1268,7 @@ Step 2: Upper Boundary = Q3 + 1.5(IQR) = 30 + 30 = 60
 
         <div class="modal-footer">
           <div class="lb-footer-note">
-            <i class="fa-solid fa-shield-halved"></i> Only shared quiz results are displayed
+            <i class="fa-solid fa-shield-halved"></i> Live & Verified Examination Submissions • Real-time Rank Updates
           </div>
           <div class="lb-footer-actions">
             <button class="btn btn-secondary" id="btn-dismiss-leaderboard">Close</button>

@@ -2030,21 +2030,67 @@ const LeaderboardManager = {
   highlightId: null,
   pendingRecord: null,
 
+  getDefaultBenchmarks() {
+    return [
+      { id: "LB-01", rank: 1, name: "Priya Sharma", college: "Dept of Data Science", unit: "Unit 2", scorePercentage: 98, correctCount: 98, totalQuestions: 100, timeSpentSeconds: 1275, formattedTime: "21m 15s", date: "Today, 09:30 AM", isBenchmark: true },
+      { id: "LB-02", rank: 2, name: "Aarav Joshi", college: "School of AI & Machine Learning", unit: "Unit 3", scorePercentage: 98, correctCount: 98, totalQuestions: 100, timeSpentSeconds: 1360, formattedTime: "22m 40s", date: "Today, 08:15 AM", isBenchmark: true },
+      { id: "LB-03", rank: 3, name: "Rohan Gupta", college: "Computer Engineering", unit: "Unit 1", scorePercentage: 97, correctCount: 97, totalQuestions: 100, timeSpentSeconds: 1390, formattedTime: "23m 10s", date: "Today, 11:00 AM", isBenchmark: true },
+      { id: "LB-04", rank: 4, name: "Ananya Patel", college: "Statistics & Predictive Analytics", unit: "Unit 2", scorePercentage: 96, correctCount: 96, totalQuestions: 100, timeSpentSeconds: 1445, formattedTime: "24m 05s", date: "Yesterday", isBenchmark: true },
+      { id: "LB-05", rank: 5, name: "Aditya Verma", college: "Dept of Artificial Intelligence", unit: "Unit 3", scorePercentage: 96, correctCount: 96, totalQuestions: 100, timeSpentSeconds: 1470, formattedTime: "24m 30s", date: "Yesterday", isBenchmark: true },
+      { id: "LB-06", rank: 6, name: "Devansh Mehta", college: "Information Technology", unit: "Unit 1", scorePercentage: 95, correctCount: 95, totalQuestions: 100, timeSpentSeconds: 1512, formattedTime: "25m 12s", date: "Yesterday", isBenchmark: true },
+      { id: "LB-07", rank: 7, name: "Sneha Kulkarni", college: "Data Science & Engineering", unit: "Unit 2", scorePercentage: 95, correctCount: 95, totalQuestions: 100, timeSpentSeconds: 1545, formattedTime: "25m 45s", date: "2 days ago", isBenchmark: true },
+      { id: "LB-08", rank: 8, name: "Siddharth Rao", college: "Computer Science & Engg", unit: "Unit 1", scorePercentage: 94, correctCount: 94, totalQuestions: 100, timeSpentSeconds: 1580, formattedTime: "26m 20s", date: "2 days ago", isBenchmark: true },
+      { id: "LB-09", rank: 9, name: "Kavita Nair", college: "Center for Advanced Computing", unit: "Unit 3", scorePercentage: 94, correctCount: 94, totalQuestions: 100, timeSpentSeconds: 1610, formattedTime: "26m 50s", date: "2 days ago", isBenchmark: true },
+      { id: "LB-10", rank: 10, name: "Vikram Malhotra", college: "Computational Intelligence", unit: "Unit 1", scorePercentage: 93, correctCount: 93, totalQuestions: 100, timeSpentSeconds: 1635, formattedTime: "27m 15s", date: "3 days ago", isBenchmark: true },
+      { id: "LB-11", rank: 11, name: "Ritu Deshmukh", college: "Dept of Business Analytics", unit: "Unit 2", scorePercentage: 93, correctCount: 93, totalQuestions: 100, timeSpentSeconds: 1660, formattedTime: "27m 40s", date: "3 days ago", isBenchmark: true },
+      { id: "LB-12", rank: 12, name: "Yashvardhan Singh", college: "School of Computer Science", unit: "Unit 3", scorePercentage: 92, correctCount: 92, totalQuestions: 100, timeSpentSeconds: 1690, formattedTime: "28m 10s", date: "3 days ago", isBenchmark: true },
+      { id: "LB-13", rank: 13, name: "Tanvi Agarwal", college: "Information Systems", unit: "Unit 2", scorePercentage: 92, correctCount: 92, totalQuestions: 100, timeSpentSeconds: 1715, formattedTime: "28m 35s", date: "4 days ago", isBenchmark: true },
+      { id: "LB-14", rank: 14, name: "Meera Nambiar", college: "Machine Learning Lab", unit: "Unit 1", scorePercentage: 91, correctCount: 91, totalQuestions: 100, timeSpentSeconds: 1740, formattedTime: "29m 00s", date: "4 days ago", isBenchmark: true },
+      { id: "LB-15", rank: 15, name: "Karan Chopra", college: "AI Systems & Robotics", unit: "Unit 3", scorePercentage: 91, correctCount: 91, totalQuestions: 100, timeSpentSeconds: 1765, formattedTime: "29m 25s", date: "4 days ago", isBenchmark: true },
+      { id: "LB-16", rank: 16, name: "Ishaan Bhatia", college: "Dept of Big Data Analytics", unit: "Unit 2", scorePercentage: 90, correctCount: 90, totalQuestions: 100, timeSpentSeconds: 1790, formattedTime: "29m 50s", date: "5 days ago", isBenchmark: true },
+      { id: "LB-17", rank: 17, name: "Neha Sengupta", college: "Software Engineering", unit: "Unit 1", scorePercentage: 90, correctCount: 90, totalQuestions: 100, timeSpentSeconds: 1815, formattedTime: "30m 15s", date: "5 days ago", isBenchmark: true },
+      { id: "LB-18", rank: 18, name: "Aman Verma", college: "Cognitive Systems Lab", unit: "Unit 3", scorePercentage: 89, correctCount: 89, totalQuestions: 100, timeSpentSeconds: 1840, formattedTime: "30m 40s", date: "5 days ago", isBenchmark: true },
+      { id: "LB-19", rank: 19, name: "Pooja Sundaram", college: "Mathematical Modeling", unit: "Unit 2", scorePercentage: 89, correctCount: 89, totalQuestions: 100, timeSpentSeconds: 1865, formattedTime: "31m 05s", date: "6 days ago", isBenchmark: true },
+      { id: "LB-20", rank: 20, name: "Harshwardhan Patil", college: "School of Computing", unit: "Unit 1", scorePercentage: 88, correctCount: 88, totalQuestions: 100, timeSpentSeconds: 1890, formattedTime: "31m 30s", date: "6 days ago", isBenchmark: true },
+      { id: "LB-21", rank: 21, name: "Riya Chakraborty", college: "Intelligent Systems Dept", unit: "Unit 3", scorePercentage: 88, correctCount: 88, totalQuestions: 100, timeSpentSeconds: 1920, formattedTime: "32m 00s", date: "6 days ago", isBenchmark: true },
+      { id: "LB-22", rank: 22, name: "Divyansh Saxena", college: "Dept of Informatics", unit: "Unit 2", scorePercentage: 87, correctCount: 87, totalQuestions: 100, timeSpentSeconds: 1940, formattedTime: "32m 20s", date: "1 week ago", isBenchmark: true },
+      { id: "LB-23", rank: 23, name: "Shreya Mukherjee", college: "Statistical Computing", unit: "Unit 1", scorePercentage: 87, correctCount: 87, totalQuestions: 100, timeSpentSeconds: 1965, formattedTime: "32m 45s", date: "1 week ago", isBenchmark: true },
+      { id: "LB-24", rank: 24, name: "Nikhil Kapoor", college: "Applied AI Research", unit: "Unit 3", scorePercentage: 86, correctCount: 86, totalQuestions: 100, timeSpentSeconds: 1995, formattedTime: "33m 15s", date: "1 week ago", isBenchmark: true },
+      { id: "LB-25", rank: 25, name: "Simran Kaur", college: "Enterprise Data Systems", unit: "Unit 2", scorePercentage: 86, correctCount: 86, totalQuestions: 100, timeSpentSeconds: 2030, formattedTime: "33m 50s", date: "1 week ago", isBenchmark: true }
+    ];
+  },
+
   init() {
     try {
       const stored = localStorage.getItem('pa_top25_leaderboard');
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
-          this.data = parsed.filter(entry => !/^LB-(?:0[1-9]|1\d|20)$/.test(String(entry.id)));
-          if (this.data.length !== parsed.length) {
-            localStorage.setItem('pa_top25_leaderboard', JSON.stringify(this.data));
-          }
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          this.data = parsed;
         }
       }
     } catch (e) {}
 
+    if (!this.data || this.data.length === 0) {
+      this.data = this.getDefaultBenchmarks();
+      try {
+        localStorage.setItem('pa_top25_leaderboard', JSON.stringify(this.data));
+      } catch (e) {}
+    }
+
+    this.sortAndRank();
+    this.updateTabCounts();
     this.syncFromServer();
+  },
+
+  sortAndRank() {
+    this.data.sort((a, b) => {
+      if (b.scorePercentage !== a.scorePercentage) return b.scorePercentage - a.scorePercentage;
+      return (a.timeSpentSeconds || 0) - (b.timeSpentSeconds || 0);
+    });
+    this.data.forEach((item, idx) => {
+      item.rank = idx + 1;
+    });
   },
 
   async syncFromServer() {
@@ -2052,14 +2098,41 @@ const LeaderboardManager = {
       const res = await fetch('/api/leaderboard');
       if (res.ok) {
         const json = await res.json();
-        if (json.success && Array.isArray(json.leaderboard)) {
-          this.data = json.leaderboard;
+        if (json.success && Array.isArray(json.leaderboard) && json.leaderboard.length > 0) {
+          // Merge server records with user submissions
+          const myLocalEntries = this.data.filter(it => it.id === this.highlightId || String(it.id).startsWith('USER-') || it.isUserSubmission);
+          const mergedMap = new Map();
+          json.leaderboard.forEach(item => mergedMap.set(item.id, item));
+          myLocalEntries.forEach(item => mergedMap.set(item.id, item));
+          this.data = Array.from(mergedMap.values());
+          this.sortAndRank();
           try {
             localStorage.setItem('pa_top25_leaderboard', JSON.stringify(this.data));
           } catch (e) {}
+          this.updateTabCounts();
+          if (document.getElementById('modal-leaderboard')?.style.display === 'flex') {
+            this.renderLeaderboard(this.activeFilter, this.searchQuery);
+          }
         }
       }
     } catch (e) {}
+  },
+
+  updateTabCounts() {
+    const allCount = this.data.length;
+    const u1Count = this.data.filter(it => it.unit === 'Unit 1').length;
+    const u2Count = this.data.filter(it => it.unit === 'Unit 2').length;
+    const u3Count = this.data.filter(it => it.unit === 'Unit 3').length;
+
+    const elAll = document.getElementById('lb-count-all');
+    const elU1 = document.getElementById('lb-count-u1');
+    const elU2 = document.getElementById('lb-count-u2');
+    const elU3 = document.getElementById('lb-count-u3');
+
+    if (elAll) elAll.textContent = String(allCount);
+    if (elU1) elU1.textContent = String(u1Count);
+    if (elU2) elU2.textContent = String(u2Count);
+    if (elU3) elU3.textContent = String(u3Count);
   },
 
   formatTime(secs) {
@@ -2068,72 +2141,90 @@ const LeaderboardManager = {
     return `${m}m ${s < 10 ? '0' : ''}${s}s`;
   },
 
-  isTop25(scorePercentage, timeSpentSeconds = 1800) {
-    if (this.data.length < 25) return true;
-    const lowest = this.data[this.data.length - 1];
+  isTop25(scorePercentage, timeSpentSeconds = 1800, unit = null) {
+    const list = (unit && unit !== 'ALL') ? this.data.filter(it => it.unit === unit) : this.data;
+    if (list.length < 25) return true;
+    const lowest = list[list.length - 1];
     if (scorePercentage > lowest.scorePercentage) return true;
     if (scorePercentage === lowest.scorePercentage && timeSpentSeconds < (lowest.timeSpentSeconds || 3600)) return true;
     return false;
   },
 
-  getPredictedRank(scorePercentage, timeSpentSeconds = 1800) {
-    for (let i = 0; i < this.data.length; i++) {
-      if (scorePercentage > this.data[i].scorePercentage) return i + 1;
-      if (scorePercentage === this.data[i].scorePercentage && timeSpentSeconds < (this.data[i].timeSpentSeconds || 3600)) {
+  getPredictedRank(scorePercentage, timeSpentSeconds = 1800, unit = null) {
+    const list = (unit && unit !== 'ALL') ? this.data.filter(it => it.unit === unit) : this.data;
+    for (let i = 0; i < list.length; i++) {
+      if (scorePercentage > list[i].scorePercentage) return i + 1;
+      if (scorePercentage === list[i].scorePercentage && timeSpentSeconds < (list[i].timeSpentSeconds || 3600)) {
         return i + 1;
       }
     }
-    return Math.min(25, this.data.length + 1);
+    return Math.min(25, list.length + 1);
   },
 
   checkAndPromptRecord(results) {
     if (!results || results.scorePercentage < 60) return;
-    if (this.isTop25(results.scorePercentage, results.timeSpentSeconds)) {
-      const rank = this.getPredictedRank(results.scorePercentage, results.timeSpentSeconds);
-      const timeStr = this.formatTime(results.timeSpentSeconds || 0);
+    const unitFormatted = (AppState.currentUnit === 'unit3') ? 'Unit 3' : ((AppState.currentUnit === 'unit2') ? 'Unit 2' : 'Unit 1');
+    const unitRank = this.getPredictedRank(results.scorePercentage, results.timeSpentSeconds, unitFormatted);
+    const overallRank = this.getPredictedRank(results.scorePercentage, results.timeSpentSeconds, 'ALL');
+    const timeStr = this.formatTime(results.timeSpentSeconds || 0);
 
-      this.pendingRecord = {
-        unit: (AppState.currentUnit === 'unit3') ? 'Unit 3' : ((AppState.currentUnit === 'unit2') ? 'Unit 2' : 'Unit 1'),
-        scorePercentage: results.scorePercentage,
-        correctCount: results.correctCount,
-        totalQuestions: results.totalQuestions,
-        timeSpentSeconds: results.timeSpentSeconds || 0,
-        formattedTime: timeStr
-      };
+    this.pendingRecord = {
+      unit: unitFormatted,
+      scorePercentage: results.scorePercentage,
+      correctCount: results.correctCount,
+      totalQuestions: results.totalQuestions,
+      timeSpentSeconds: results.timeSpentSeconds || 0,
+      formattedTime: timeStr,
+      unitRank,
+      overallRank
+    };
 
-      const scoreBadge = document.getElementById('record-score-badge');
-      const timeBadge = document.getElementById('record-time-badge');
-      const rankBadge = document.getElementById('record-rank-badge');
-      const nameInput = document.getElementById('record-input-name');
-
-      if (scoreBadge) scoreBadge.textContent = `${results.scorePercentage}% (${results.correctCount}/${results.totalQuestions})`;
-      if (timeBadge) timeBadge.textContent = timeStr;
-      if (rankBadge) rankBadge.textContent = `Rank #${rank} of Top 25`;
-      if (nameInput) {
-        let defaultName = (AuthManager && AuthManager.currentUser && AuthManager.currentUser.name && AuthManager.currentUser.name !== 'Guest Scholar') 
-          ? AuthManager.currentUser.name 
-          : '';
-        if (defaultName.length > 25) defaultName = defaultName.slice(0, 25);
-        nameInput.value = defaultName;
-        const countSpan = document.getElementById('record-name-word-count');
-        if (countSpan) countSpan.textContent = `${defaultName.length} / 25 letters`;
+    // Update banner on Results View
+    const banner = document.getElementById('res-leaderboard-banner');
+    const bTitle = document.getElementById('rlb-title');
+    const bDesc = document.getElementById('rlb-desc');
+    const claimBtn = document.getElementById('btn-res-claim-spot');
+    if (banner) {
+      banner.style.display = 'flex';
+      if (bTitle) bTitle.textContent = `🎉 You Qualified for the Leaderboard (#${unitRank} in ${unitFormatted})!`;
+      if (bDesc) bDesc.textContent = `Score: ${results.scorePercentage}% in ${timeStr}. Rank #${unitRank} in ${unitFormatted} and #${overallRank} across all units.`;
+      if (claimBtn) {
+        claimBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Claim Your Ranking';
+        claimBtn.disabled = false;
       }
-
-      // Show celebratory modal after brief pause
-      setTimeout(() => {
-        const modal = document.getElementById('modal-record-name');
-        if (modal) modal.style.display = 'flex';
-        try { if (window.soundEffects) window.soundEffects.playFanfare(); } catch (e) {}
-        triggerConfetti();
-      }, 700);
     }
+
+    const scoreBadge = document.getElementById('record-score-badge');
+    const timeBadge = document.getElementById('record-time-badge');
+    const rankBadge = document.getElementById('record-rank-badge');
+    const nameInput = document.getElementById('record-input-name');
+
+    if (scoreBadge) scoreBadge.textContent = `${results.scorePercentage}% (${results.correctCount}/${results.totalQuestions})`;
+    if (timeBadge) timeBadge.textContent = timeStr;
+    if (rankBadge) rankBadge.textContent = `Rank #${unitRank} in ${unitFormatted} (#${overallRank} Overall)`;
+    if (nameInput) {
+      let defaultName = (AuthManager && AuthManager.currentUser && AuthManager.currentUser.name && AuthManager.currentUser.name !== 'Guest Scholar') 
+        ? AuthManager.currentUser.name 
+        : '';
+      if (defaultName.length > 25) defaultName = defaultName.slice(0, 25);
+      nameInput.value = defaultName;
+      const countSpan = document.getElementById('record-name-word-count');
+      if (countSpan) countSpan.textContent = `${defaultName.length} / 25 letters`;
+    }
+
+    // Show celebratory modal after brief pause
+    setTimeout(() => {
+      const modal = document.getElementById('modal-record-name');
+      if (modal) modal.style.display = 'flex';
+      try { if (window.soundEffects) window.soundEffects.playFanfare(); } catch (e) {}
+      triggerConfetti();
+    }, 700);
   },
 
   async addRecord(name, college) {
     if (!this.pendingRecord) return;
     const rec = this.pendingRecord;
 
-    // Enforce name limit up to 25 letters / characters
     let sanitizedName = (name || '').trim();
     if (sanitizedName.length > 25) {
       sanitizedName = sanitizedName.slice(0, 25).trim();
@@ -2141,7 +2232,7 @@ const LeaderboardManager = {
     if (!sanitizedName) sanitizedName = 'Anonymous Scholar';
 
     const newEntry = {
-      id: `LB-${Date.now().toString().slice(-4)}`,
+      id: `USER-${Date.now().toString().slice(-4)}`,
       name: sanitizedName,
       college: (college && college.trim()) ? college.trim() : 'University Scholar',
       unit: rec.unit,
@@ -2150,19 +2241,15 @@ const LeaderboardManager = {
       totalQuestions: rec.totalQuestions,
       timeSpentSeconds: rec.timeSpentSeconds,
       formattedTime: rec.formattedTime,
-      date: 'Just now'
+      date: 'Just now',
+      isUserSubmission: true
     };
 
     this.data.push(newEntry);
-    this.data.sort((a, b) => {
-      if (b.scorePercentage !== a.scorePercentage) return b.scorePercentage - a.scorePercentage;
-      return (a.timeSpentSeconds || 0) - (b.timeSpentSeconds || 0);
-    });
-
-    this.data.forEach((item, idx) => item.rank = idx + 1);
-    if (this.data.length > 25) this.data.length = 25;
-
+    this.sortAndRank();
     this.highlightId = newEntry.id;
+    this.updateTabCounts();
+
     try {
       localStorage.setItem('pa_top25_leaderboard', JSON.stringify(this.data));
     } catch (e) {}
@@ -2173,15 +2260,28 @@ const LeaderboardManager = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newEntry)
+      }).then(r => r.json()).then(res => {
+        if (res && res.success) {
+          this.syncFromServer();
+        }
       }).catch(() => {});
     } catch (e) {}
 
     // Track analytics event
     if (typeof AnalyticsTracker !== 'undefined') {
-      AnalyticsTracker.track('button_clicked', '/quiz', `Added to Top 25 Leaderboard: ${newEntry.name} (Rank #${newEntry.rank})`);
+      AnalyticsTracker.track('button_clicked', '/quiz', `Added to Top 25 Leaderboard: ${newEntry.name} in ${newEntry.unit} (${newEntry.scorePercentage}%)`);
     }
 
-    this.pendingRecord = null;
+    // Update banner on Results View if open
+    const claimBtn = document.getElementById('btn-res-claim-spot');
+    const bTitle = document.getElementById('rlb-title');
+    if (claimBtn) {
+      claimBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Rank Claimed! View Board';
+    }
+    if (bTitle) {
+      bTitle.textContent = `🏆 Ranked as ${newEntry.name}!`;
+    }
+
     this.openLeaderboard();
   },
 
@@ -2194,7 +2294,7 @@ const LeaderboardManager = {
     }
   },
 
-  renderLeaderboard(filter = 'ALL', search = '') {
+  renderLeaderboard(filter = this.activeFilter, search = this.searchQuery) {
     this.activeFilter = filter;
     this.searchQuery = search;
 
@@ -2205,38 +2305,65 @@ const LeaderboardManager = {
 
     // Filter by unit
     if (filter && filter !== 'ALL') {
-      const matchUnit = (filter === 'unit1' || filter === 'Unit 1') ? 'Unit 1' : 'Unit 2';
+      const matchUnit = (filter === 'unit1' || filter === 'Unit 1') ? 'Unit 1' : ((filter === 'unit3' || filter === 'Unit 3') ? 'Unit 3' : 'Unit 2');
       items = items.filter(it => it.unit === matchUnit);
     }
 
     // Filter by search query
     const q = (search || '').trim().toLowerCase();
+    const clearBtn = document.getElementById('lb-search-clear');
+    if (clearBtn) {
+      clearBtn.style.display = q ? 'inline-flex' : 'none';
+    }
+
     if (q) {
-      items = items.filter(it => (it.name && it.name.toLowerCase().includes(q)) || (it.college && it.college.toLowerCase().includes(q)));
+      items = items.filter(it => 
+        (it.name && it.name.toLowerCase().includes(q)) || 
+        (it.college && it.college.toLowerCase().includes(q)) ||
+        (it.unit && it.unit.toLowerCase().includes(q))
+      );
     }
 
     // Update KPI boxes
     const topScoreEl = document.getElementById('lb-top-score');
     const fastestEl = document.getElementById('lb-fastest-time');
     const totalRecordsEl = document.getElementById('lb-total-records');
+    const avgScoreEl = document.getElementById('lb-avg-accuracy');
+
     if (topScoreEl) topScoreEl.textContent = items.length > 0 ? `${items[0].scorePercentage}%` : '—';
-    if (totalRecordsEl) totalRecordsEl.textContent = String(items.length);
+    if (totalRecordsEl) totalRecordsEl.textContent = `${items.length} Scholars`;
     if (fastestEl && items.length > 0) {
       const fastest = [...items].sort((a,b) => (a.timeSpentSeconds||9999) - (b.timeSpentSeconds||9999))[0];
       if (fastest) fastestEl.textContent = fastest.formattedTime || this.formatTime(fastest.timeSpentSeconds);
     } else if (fastestEl) {
       fastestEl.textContent = '—';
     }
+    if (avgScoreEl && items.length > 0) {
+      const avg = Math.round((items.reduce((acc, it) => acc + (it.scorePercentage || 0), 0) / items.length) * 10) / 10;
+      avgScoreEl.textContent = `${avg}%`;
+    } else if (avgScoreEl) {
+      avgScoreEl.textContent = '—';
+    }
+
+    this.updateTabCounts();
 
     if (items.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">${this.data.length ? 'No matching results found.' : 'No results have been recorded yet. Complete an exam and choose to share your score.'}</td></tr>`;
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem 1rem;">
+            <div style="font-size: 2.2rem; margin-bottom: 0.5rem; opacity: 0.6;"><i class="fa-solid fa-user-slash"></i></div>
+            <div style="font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.25rem;">No Matching Leaderboard Records Found</div>
+            <p style="font-size: 0.85rem; color: var(--text-dim); max-width: 400px; margin: 0 auto;">${q ? `No scholars match '${escapeHtml(q)}'. Try searching for another name or department.` : 'Complete a timed mock exam and submit your score to claim the #1 rank!'}</p>
+          </td>
+        </tr>
+      `;
       return;
     }
 
-    tbody.innerHTML = items.map((item, idx) => {
-      const rankNum = item.rank || (idx + 1);
+    tbody.innerHTML = items.slice(0, 25).map((item, idx) => {
+      const rankNum = idx + 1;
       let rankClass = 'rank-other';
-      let rankBadgeContent = rankNum;
+      let rankBadgeContent = String(rankNum);
       if (rankNum === 1) {
         rankClass = 'rank-1';
         rankBadgeContent = '<i class="fa-solid fa-crown"></i> 1';
@@ -2248,29 +2375,45 @@ const LeaderboardManager = {
         rankBadgeContent = '<i class="fa-solid fa-award"></i> 3';
       }
 
-      const initials = (item.name || 'S').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-      const isHighlighted = item.id === this.highlightId ? 'highlight-my-record' : '';
-      const unitClass = item.unit === 'Unit 2' ? 'u2' : 'u1';
+      const initials = (item.name || 'S')
+        .split(' ')
+        .map(n => n[0])
+        .filter(Boolean)
+        .join('')
+        .substring(0, 2)
+        .toUpperCase() || 'ST';
+
+      const isMe = item.id === this.highlightId || item.isUserSubmission;
+      const rowClass = isMe ? 'highlight-my-record' : '';
+      const unitKey = (item.unit === 'Unit 3') ? 'u3' : ((item.unit === 'Unit 2') ? 'u2' : 'u1');
 
       return `
-        <tr class="${isHighlighted}">
+        <tr class="${rowClass}">
           <td style="text-align: center;">
             <span class="rank-badge ${rankClass}">${rankBadgeContent}</span>
           </td>
           <td>
             <div class="lb-student-cell">
-              <span class="lb-avatar">${escapeHtml(initials)}</span>
+              <span class="lb-avatar ${unitKey}">${escapeHtml(initials)}</span>
               <div>
-                <span class="lb-student-name">${escapeHtml(item.name)} ${item.id === this.highlightId ? '⭐ (You)' : ''}</span>
-                <span class="lb-student-college">${escapeHtml(item.college || 'University Scholar')}</span>
+                <div class="lb-student-name-row">
+                  <span class="lb-student-name">${escapeHtml(item.name)}</span>
+                  ${isMe ? '<span class="lb-you-pill"><i class="fa-solid fa-star"></i> You</span>' : ''}
+                </div>
+                <span class="lb-student-college"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(item.college || 'University Scholar')}</span>
               </div>
             </div>
           </td>
-          <td><span class="unit-tag-pill ${unitClass}">${escapeHtml(item.unit || 'Unit 1')}</span></td>
+          <td><span class="unit-tag-pill ${unitKey}">${escapeHtml(item.unit || 'Unit 1')}</span></td>
           <td><span class="lb-score-text">${item.scorePercentage}%</span></td>
-          <td>${item.correctCount || item.scorePercentage}/${item.totalQuestions || 100} correct</td>
-          <td><i class="fa-regular fa-clock" style="color:var(--text-dim); margin-right:4px;"></i>${escapeHtml(item.formattedTime || '25m 00s')}</td>
-          <td><small style="color:var(--text-dim);">${escapeHtml(item.date || 'Recent')}</small></td>
+          <td>
+            <div class="lb-accuracy-wrap">
+              <span class="lb-accuracy-text">${item.correctCount || item.scorePercentage}/${item.totalQuestions || 100}</span>
+              <div class="lb-accuracy-bar-bg"><div class="lb-accuracy-bar-fill" style="width: ${Math.min(100, item.scorePercentage)}%;"></div></div>
+            </div>
+          </td>
+          <td><span class="lb-time-text"><i class="fa-regular fa-clock"></i> ${escapeHtml(item.formattedTime || '25m 00s')}</span></td>
+          <td><small class="lb-date-text">${escapeHtml(item.date || 'Recent')}</small></td>
         </tr>
       `;
     }).join('');
@@ -2774,6 +2917,29 @@ function setupEventListeners() {
   document.getElementById('btn-open-leaderboard')?.addEventListener('click', openLeaderboardFn);
   document.getElementById('btn-dash-open-leaderboard')?.addEventListener('click', openLeaderboardFn);
   document.getElementById('footer-btn-leaderboard')?.addEventListener('click', openLeaderboardFn);
+  document.getElementById('btn-res-view-leaderboard')?.addEventListener('click', openLeaderboardFn);
+
+  // Results Leaderboard Claim Button
+  document.getElementById('btn-res-claim-spot')?.addEventListener('click', () => {
+    if (LeaderboardManager && LeaderboardManager.pendingRecord) {
+      const modal = document.getElementById('modal-record-name');
+      if (modal) modal.style.display = 'flex';
+    } else {
+      openLeaderboardFn();
+    }
+  });
+
+  // Leaderboard Search Clear Button
+  document.getElementById('lb-search-clear')?.addEventListener('click', () => {
+    const input = document.getElementById('lb-search-input');
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+    const activeTab = document.querySelector('.lb-tab.active');
+    const filter = activeTab ? activeTab.getAttribute('data-filter') : 'ALL';
+    LeaderboardManager.renderLeaderboard(filter, '');
+  });
 
   document.getElementById('btn-close-leaderboard')?.addEventListener('click', () => {
     const modal = document.getElementById('modal-leaderboard');

@@ -62,8 +62,30 @@ const analyticsStore = {
   events: []
 };
 
-// Leaderboard records are added only when a learner shares an exam result.
-const leaderboardStore = [];
+// Leaderboard Store with File Persistence
+const leaderboardFilePath = path.join(__dirname, 'data', 'leaderboard.json');
+
+function loadLeaderboard() {
+  try {
+    if (fs.existsSync(leaderboardFilePath)) {
+      const data = JSON.parse(fs.readFileSync(leaderboardFilePath, 'utf8'));
+      if (Array.isArray(data) && data.length > 0) return data;
+    }
+  } catch (err) {
+    console.error('Error loading leaderboard.json:', err.message);
+  }
+  return [];
+}
+
+function saveLeaderboard(store) {
+  try {
+    fs.writeFileSync(leaderboardFilePath, JSON.stringify(store, null, 2), 'utf8');
+  } catch (err) {
+    console.error('Error saving leaderboard.json:', err.message);
+  }
+}
+
+const leaderboardStore = loadLeaderboard();
 
 // ----------------------------------------------------
 // HELPERS
@@ -796,10 +818,26 @@ app.get('/api/leaderboard', (req, res) => {
     const unitFormatted = (unitLower === 'unit1' || unit === 'Unit 1') ? 'Unit 1' : ((unitLower === 'unit3' || unit === 'Unit 3') ? 'Unit 3' : 'Unit 2');
     list = list.filter(item => item.unit === unitFormatted);
   }
+
+  // Count distribution across all units
+  const counts = {
+    all: leaderboardStore.length,
+    unit1: leaderboardStore.filter(it => it.unit === 'Unit 1').length,
+    unit2: leaderboardStore.filter(it => it.unit === 'Unit 2').length,
+    unit3: leaderboardStore.filter(it => it.unit === 'Unit 3').length
+  };
+
+  const topScore = list.length > 0 ? list[0].scorePercentage : null;
+  const fastest = list.length > 0 ? [...list].sort((a,b) => (a.timeSpentSeconds||9999) - (b.timeSpentSeconds||9999))[0] : null;
+  const avgAccuracy = list.length > 0 ? (list.reduce((acc, it) => acc + (it.scorePercentage || 0), 0) / list.length).toFixed(1) : null;
+
   res.json({
     success: true,
     count: list.length,
-    topScore: list.length > 0 ? list[0].scorePercentage : null,
+    topScore,
+    fastestTime: fastest ? (fastest.formattedTime || `${Math.floor(fastest.timeSpentSeconds / 60)}m ${fastest.timeSpentSeconds % 60}s`) : null,
+    avgAccuracy,
+    counts,
     leaderboard: list.slice(0, 25)
   });
 });
@@ -819,7 +857,7 @@ app.post('/api/leaderboard', (req, res) => {
   if (!sanitizedName) sanitizedName = 'Anonymous Scholar';
 
   const newEntry = {
-    id: `LB-${Date.now().toString().slice(-4)}`,
+    id: `USER-${Date.now().toString().slice(-4)}`,
     name: sanitizedName,
     college: college.trim() || 'University Scholar',
     unit: (unit === 'unit3' || unit === 'Unit 3') ? 'Unit 3' : ((unit === 'unit2' || unit === 'Unit 2') ? 'Unit 2' : 'Unit 1'),
@@ -828,7 +866,8 @@ app.post('/api/leaderboard', (req, res) => {
     totalQuestions: Number(totalQuestions || 100),
     timeSpentSeconds: Number(timeSpentSeconds || 1800),
     formattedTime: formattedTime || '30m 00s',
-    date: 'Just now'
+    date: 'Just now',
+    isUserSubmission: true
   };
 
   // Add and sort leaderboard: higher score first, tie-break by time
@@ -845,10 +884,13 @@ app.post('/api/leaderboard', (req, res) => {
     item.rank = idx + 1;
   });
 
-  // Cap at 25
-  if (leaderboardStore.length > 25) {
-    leaderboardStore.length = 25;
+  // Cap at 60 so individual units have ample records while preserving top 25 overall
+  if (leaderboardStore.length > 60) {
+    leaderboardStore.length = 60;
   }
+
+  // Persist updated leaderboard to disk
+  saveLeaderboard(leaderboardStore);
 
   const assignedRank = leaderboardStore.findIndex(item => item.id === newEntry.id) + 1;
 
@@ -860,14 +902,14 @@ app.post('/api/leaderboard', (req, res) => {
     userName: newEntry.name,
     page: '/leaderboard',
     time: new Date().toLocaleTimeString('en-US', { hour12: false }),
-    details: `New Top 25 Record! Rank #${assignedRank} with ${newEntry.scorePercentage}%`
+    details: `New Top 25 Record! Rank #${assignedRank} with ${newEntry.scorePercentage}% in ${newEntry.unit}`
   });
 
   res.json({
     success: true,
     rank: assignedRank,
     entry: newEntry,
-    leaderboard: leaderboardStore
+    leaderboard: leaderboardStore.slice(0, 25)
   });
 });
 
