@@ -476,7 +476,7 @@ function renderCurrentQuestion() {
   const sec = AppState.sections.find(s => s.id === q.sectionId);
   const secBadge = document.getElementById('quiz-section-badge');
   const secTitle = document.getElementById('quiz-section-title');
-  if (secTitle) secTitle.textContent = `Unit ${AppState.currentUnit === 'unit2' ? '2' : '1'} • ${q.sectionTitle || `Section ${q.sectionId}`}`;
+  if (secTitle) secTitle.textContent = `Unit ${AppState.currentUnit === 'unit3' ? '3' : (AppState.currentUnit === 'unit2' ? '2' : '1')} • ${q.sectionTitle || `Section ${q.sectionId}`}`;
   if (secBadge && sec) {
     const dot = secBadge.querySelector('.sec-badge-dot');
     if (dot) dot.style.backgroundColor = sec.color;
@@ -1481,16 +1481,7 @@ function escapeHtml(str) {
 }
 
 function switchUnit(unitKey) {
-  if (unitKey === 'unit3') {
-    const modal3 = document.getElementById('modal-unit3');
-    if (modal3) modal3.style.display = 'flex';
-    if (typeof AnalyticsTracker !== 'undefined') {
-      AnalyticsTracker.track('button_clicked', window.location.pathname, 'Attempted to access Unit 3 (Coming Soon)');
-    }
-    return;
-  }
-
-  if (unitKey !== 'unit1' && unitKey !== 'unit2') return;
+  if (unitKey !== 'unit1' && unitKey !== 'unit2' && unitKey !== 'unit3') return;
 
   const dataBundle = window.PREDICTIVE_ANALYTICS_DATA;
   const unitData = dataBundle && typeof dataBundle.getUnitData === 'function'
@@ -1509,17 +1500,43 @@ function switchUnit(unitKey) {
   AppState.allQuestions = [...unitData.questions];
   AppState.sections = [...unitData.sections];
 
-  // Update UI Unit Cards active status
-  document.querySelectorAll('.unit-nav-card').forEach(card => card.classList.remove('active'));
-  const activeCard = document.getElementById(`card-${unitKey === 'unit1' ? 'unit-1' : 'unit-2'}`);
-  if (activeCard) activeCard.classList.add('active');
+  // Update UI Unit Cards active status and button states
+  ['unit1', 'unit2', 'unit3'].forEach((uKey, idx) => {
+    const cardEl = document.getElementById(uKey === 'unit1' ? 'card-unit-1' : (uKey === 'unit2' ? 'card-unit-2' : 'card-unit-3'));
+    if (!cardEl) return;
+    const btnSpan = cardEl.querySelector('.unc-action-btn');
+    const tagSpan = cardEl.querySelector('.unc-status-tag');
+    if (uKey === unitKey) {
+      cardEl.classList.add('active');
+      if (btnSpan) {
+        btnSpan.innerHTML = '<i class="fa-solid fa-check"></i> Selected';
+        btnSpan.className = 'unc-action-btn';
+      }
+      if (tagSpan) {
+        tagSpan.innerHTML = '<i class="fa-solid fa-circle-check"></i> Active Unit';
+        tagSpan.className = 'unc-status-tag active';
+      }
+    } else {
+      cardEl.classList.remove('active');
+      if (btnSpan) {
+        btnSpan.innerHTML = `Switch to Unit ${idx + 1} <i class="fa-solid fa-arrow-right"></i>`;
+        btnSpan.className = 'unc-action-btn switch-btn';
+      }
+      if (tagSpan) {
+        tagSpan.innerHTML = '<i class="fa-solid fa-sparkles"></i> 100 MCQs Ready';
+        tagSpan.className = 'unc-status-tag ready';
+      }
+    }
+  });
 
   // Update Navbar Subtitle
   const navSubtitle = document.getElementById('nav-brand-subtitle');
   if (navSubtitle) {
     navSubtitle.textContent = unitKey === 'unit1'
       ? 'Unit 1: Data Preprocessing, Feature Engineering & Modeling'
-      : 'Unit 2: Storage, Management, Feature Engineering & Visualization';
+      : (unitKey === 'unit2'
+        ? 'Unit 2: Storage, Management, Feature Engineering & Visualization'
+        : 'Unit 3: Advanced Predictive Analysis & Deep Learning');
   }
 
   // Update Hero Section
@@ -1543,7 +1560,26 @@ function switchUnit(unitKey) {
     if (heroDesc) heroDesc.textContent = '100 Curated University Exam MCQs spanning Data Warehousing & ETL (Q1–35), Feature Engineering (Q36–70), Data Visualization (Q71–90), and Evaluation & Ethics (Q91–100).';
     if (heroTotal) heroTotal.textContent = '100';
     if (heroUnitsLabel) heroUnitsLabel.textContent = '4 Syllabus Sections';
-    if (revisionBanner) revisionBanner.style.display = 'flex';
+    if (revisionBanner) {
+      revisionBanner.style.display = 'flex';
+      const rsbTitle = revisionBanner.querySelector('h4');
+      const rsbDesc = revisionBanner.querySelector('p');
+      if (rsbTitle) rsbTitle.textContent = 'Unit 2 High-Yield Pre-Exam Revision Sheet';
+      if (rsbDesc) rsbDesc.textContent = 'Quick 29-concept cheat sheet covering Data Warehouses, ETL vs ELT, Encryption, PCA, Confusion Matrix, and ROC-AUC.';
+    }
+  } else if (unitKey === 'unit3') {
+    if (heroBadge) heroBadge.textContent = 'UNIT 3 — PREDICTIVE ANALYTICS';
+    if (heroTitle) heroTitle.textContent = 'Unit 3: Advanced Predictive Analysis & Deep Learning';
+    if (heroDesc) heroDesc.textContent = '100 Curated University Exam MCQs spanning Time Series (Q1–14), Bagging & Boosting (Q15–28), Deep Learning (Q29–45), Explainability (Q46–54), Sentiment Analysis (Q55–67), Ethics & Privacy (Q68–84), and Anomaly Detection (Q85–100).';
+    if (heroTotal) heroTotal.textContent = '100';
+    if (heroUnitsLabel) heroUnitsLabel.textContent = '7 Syllabus Sections';
+    if (revisionBanner) {
+      revisionBanner.style.display = 'flex';
+      const rsbTitle = revisionBanner.querySelector('h4');
+      const rsbDesc = revisionBanner.querySelector('p');
+      if (rsbTitle) rsbTitle.textContent = 'Unit 3 High-Yield Pre-Exam Revision Sheet';
+      if (rsbDesc) rsbDesc.textContent = 'Quick 32-concept cheat sheet covering Time Series, Ensembles, Neural Networks, XAI (SHAP/LIME), NLP, Privacy & Anomaly Detection.';
+    }
   }
 
   // Reset quiz progress for the active view to avoid out-of-bounds errors
@@ -1614,15 +1650,28 @@ function renderRevisionSheet(filterText = '') {
   const tbody = document.getElementById('revision-table-body');
   if (!tbody) return;
 
-  const unit2Data = window.PREDICTIVE_ANALYTICS_DATA &&
-    typeof window.PREDICTIVE_ANALYTICS_DATA.getUnitData === 'function'
-    ? (window.PREDICTIVE_ANALYTICS_DATA.getUnitData('unit2').revisionSheet || [])
-    : [];
+  const activeUnitKey = AppState.currentUnit === 'unit3' ? 'unit3' : 'unit2';
+  const dataBundle = window.PREDICTIVE_ANALYTICS_DATA;
+  const unitBundle = dataBundle && typeof dataBundle.getUnitData === 'function'
+    ? dataBundle.getUnitData(activeUnitKey)
+    : (dataBundle && dataBundle.units ? dataBundle.units[activeUnitKey] : null);
+
+  const sheetData = (unitBundle && Array.isArray(unitBundle.revisionSheet)) ? unitBundle.revisionSheet : [];
+
+  // Update header text in modal if elements exist
+  const modalHeaderTag = document.querySelector('.revision-header-tag');
+  const modalSubtitle = document.querySelector('.modal-subtitle');
+  if (modalHeaderTag) {
+    modalHeaderTag.innerHTML = `<i class="fa-solid fa-book-bookmark"></i> ${activeUnitKey === 'unit3' ? 'Unit 3' : 'Unit 2'} Quick Revision`;
+  }
+  if (modalSubtitle) {
+    modalSubtitle.textContent = `Revise the ${sheetData.length} highest-yield concepts before your university examination`;
+  }
 
   const filter = (filterText || '').trim().toLowerCase();
-  const rows = unit2Data.filter(item => {
+  const rows = sheetData.filter(item => {
     if (!filter) return true;
-    return item.topic.toLowerCase().includes(filter) || item.keyPoint.toLowerCase().includes(filter);
+    return (item.topic && item.topic.toLowerCase().includes(filter)) || (item.keyPoint && item.keyPoint.toLowerCase().includes(filter));
   });
 
   if (rows.length === 0) {
@@ -2044,7 +2093,7 @@ const LeaderboardManager = {
       const timeStr = this.formatTime(results.timeSpentSeconds || 0);
 
       this.pendingRecord = {
-        unit: (AppState.currentUnit === 'unit2') ? 'Unit 2' : 'Unit 1',
+        unit: (AppState.currentUnit === 'unit3') ? 'Unit 3' : ((AppState.currentUnit === 'unit2') ? 'Unit 2' : 'Unit 1'),
         scorePercentage: results.scorePercentage,
         correctCount: results.correctCount,
         totalQuestions: results.totalQuestions,
@@ -2568,14 +2617,16 @@ function setupEventListeners() {
   });
 
   // Revision Sheet Modal
-  document.getElementById('btn-open-revision-sheet')?.addEventListener('click', () => {
+  const openRevisionSheetHandler = () => {
     renderRevisionSheet();
     const m = document.getElementById('modal-revision-sheet');
     if (m) m.style.display = 'flex';
     if (typeof AnalyticsTracker !== 'undefined') {
-      AnalyticsTracker.track('button_clicked', '/dashboard', 'Opened Unit 2 Revision Sheet');
+      AnalyticsTracker.track('button_clicked', '/dashboard', `Opened ${AppState.currentUnit === 'unit3' ? 'Unit 3' : 'Unit 2'} Revision Sheet`);
     }
-  });
+  };
+  document.getElementById('btn-open-revision-sheet')?.addEventListener('click', openRevisionSheetHandler);
+  document.getElementById('footer-btn-revision')?.addEventListener('click', openRevisionSheetHandler);
   document.getElementById('btn-close-revision')?.addEventListener('click', () => {
     const m = document.getElementById('modal-revision-sheet');
     if (m) m.style.display = 'none';

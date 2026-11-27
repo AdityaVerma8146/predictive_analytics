@@ -139,7 +139,7 @@ app.get('/api/health', (req, res) => {
       status: units[key].status,
       questionCount: units[key].questionCount
     })),
-    totalQuestions: units.unit1.questions.length + units.unit2.questions.length,
+    totalQuestions: units.unit1.questions.length + units.unit2.questions.length + (units.unit3 ? units.unit3.questions.length : 0),
     timestamp: new Date().toISOString()
   });
 });
@@ -792,7 +792,8 @@ app.get('/api/leaderboard', (req, res) => {
   const unit = req.query.unit;
   let list = [...leaderboardStore];
   if (unit && unit !== 'ALL') {
-    const unitFormatted = (unit.toLowerCase() === 'unit1' || unit === 'Unit 1') ? 'Unit 1' : 'Unit 2';
+    const unitLower = unit.toLowerCase();
+    const unitFormatted = (unitLower === 'unit1' || unit === 'Unit 1') ? 'Unit 1' : ((unitLower === 'unit3' || unit === 'Unit 3') ? 'Unit 3' : 'Unit 2');
     list = list.filter(item => item.unit === unitFormatted);
   }
   res.json({
@@ -821,7 +822,7 @@ app.post('/api/leaderboard', (req, res) => {
     id: `LB-${Date.now().toString().slice(-4)}`,
     name: sanitizedName,
     college: college.trim() || 'University Scholar',
-    unit: (unit === 'unit2' || unit === 'Unit 2') ? 'Unit 2' : 'Unit 1',
+    unit: (unit === 'unit3' || unit === 'Unit 3') ? 'Unit 3' : ((unit === 'unit2' || unit === 'Unit 2') ? 'Unit 2' : 'Unit 1'),
     scorePercentage: Number(scorePercentage),
     correctCount: Number(correctCount || scorePercentage),
     totalQuestions: Number(totalQuestions || 100),
@@ -929,7 +930,7 @@ app.listen(PORT, () => {
   console.log(`====================================================`);
   console.log(`🔥 Predictive Analytics Quiz App running on http://localhost:${PORT}`);
   console.log(`🚀 Developed by Aditya Verma`);
-  console.log(`📊 Unit 1: ${units.unit1.questions.length} MCQs | Unit 2: ${units.unit2.questions.length} MCQs | Unit 3: Coming Soon`);
+  console.log(`📊 Unit 1: ${units.unit1.questions.length} MCQs | Unit 2: ${units.unit2.questions.length} MCQs | Unit 3: ${units.unit3 ? units.unit3.questions.length : 0} MCQs`);
   console.log(`🔐 Simple Auth & Click Analytics Engine: Active`);
   console.log(`====================================================`);
 });

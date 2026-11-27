@@ -5,7 +5,7 @@ const { units } = require('./server/data/units');
 const clientData = `/**
  * Predictive Analytics Multi-Unit Client-Side Dataset
  * Developed by Aditya Verma
- * Supports Unit-1, Unit-2 (100 MCQs each), and Unit-3 (Coming Soon).
+ * Supports Unit-1, Unit-2, and Unit-3 (100 MCQs each, 300 MCQs total).
  * Enables 100% offline, zero-latency, and static deployment support.
  */
 
@@ -47,9 +47,9 @@ window.PREDICTIVE_ANALYTICS_DATA = {
       description: ${JSON.stringify(units.unit3.description)},
       badge: ${JSON.stringify(units.unit3.badge)},
       status: ${JSON.stringify(units.unit3.status)},
-      sections: [],
-      questions: [],
-      revisionSheet: []
+      sections: ${JSON.stringify(units.unit3.sections, null, 2)},
+      questions: ${JSON.stringify(units.unit3.questions, null, 2)},
+      revisionSheet: ${JSON.stringify(units.unit3.revisionSheet, null, 2)}
     }
   },
 

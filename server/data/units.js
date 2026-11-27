@@ -2,11 +2,12 @@
  * Units Master Repository for Predictive Analytics
  * Unit 1: Foundations & Classical ML (100 MCQs, Sections A-H)
  * Unit 2: Data Storage, Feature Engineering & Visualization (100 MCQs, Sections A-D + Revision Sheet)
- * Unit 3: Advanced Predictive Modeling & AI (Coming Soon)
+ * Unit 3: Advanced Predictive Analysis & Deep Learning (100 MCQs, Sections A-G + Revision Sheet)
  */
 
 const { questions: unit1Questions, sections: unit1Sections } = require('./questions');
 const { unit2Questions, unit2Sections, unit2RevisionSheet } = require('./unit2');
+const { unit3Questions, unit3Sections, unit3RevisionSheet } = require('./unit3');
 
 const units = {
   unit1: {
@@ -40,16 +41,16 @@ const units = {
   unit3: {
     id: 'unit3',
     number: 3,
-    title: 'Unit 3: Advanced Predictive Modeling & AI',
-    shortTitle: 'Unit 3: Advanced AI',
-    subtitle: '100 MCQs • Coming Soon',
-    description: 'Upcoming university syllabus covering Deep Neural Networks, Time-Series Forecasting (ARIMA, LSTM, GRU), Natural Language Processing for Predictive Analytics, and Cloud MLOps Model Deployment.',
-    badge: 'Coming Soon',
-    status: 'coming_soon',
-    questionCount: 0,
-    sections: [],
-    questions: [],
-    revisionSheet: []
+    title: 'Unit 3: Advanced Predictive Analysis & Deep Learning',
+    shortTitle: 'Unit 3: Advanced Analysis & DL',
+    subtitle: '100 MCQs • 7 Sections (A to G) + High-Yield Revision Sheet',
+    description: 'Master time series forecasting (ARIMA, MA), bagging & boosting ensembles, deep learning (ANN, activation, backprop), model interpretability (SHAP, LIME), NLP sentiment analysis, ethical AI & privacy (GDPR, CCPA, Differential Privacy), and anomaly detection (Isolation Forest, DBSCAN).',
+    badge: '100 MCQs Ready',
+    status: 'available',
+    questionCount: unit3Questions.length,
+    sections: unit3Sections,
+    questions: unit3Questions,
+    revisionSheet: unit3RevisionSheet
   }
 };
 
